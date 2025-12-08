@@ -27,7 +27,7 @@ JwtFilter jwtFilter;
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .sessionManagement((session)->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests((request)->request.requestMatchers("/","/create","/studentlogin").permitAll().anyRequest().authenticated())
+                .authorizeHttpRequests((request)->request.requestMatchers("/","/create","/studentlogin").permitAll().requestMatchers("/fetch").hasAnyRole("principal","student").anyRequest().authenticated())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .csrf((csrf)->csrf.disable())
                 .formLogin(Customizer.withDefaults())

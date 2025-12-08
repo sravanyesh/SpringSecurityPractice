@@ -19,7 +19,7 @@ public class StudentUserDetailsService implements UserDetailsService { // if use
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Student student = repository.findByName(username);
-        List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority(student.getRole()));
+        List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_"+student.getRole()));
         return new User(student.getName(),student.getPassword(),authorities);
     }
 }

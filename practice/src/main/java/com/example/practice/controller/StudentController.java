@@ -35,7 +35,7 @@ public class StudentController {
         Authentication a =new UsernamePasswordAuthenticationToken(student.getName(),student.getPassword());
         Authentication authentication = authenticationManager.authenticate(a);
         if(authentication.isAuthenticated()){ // i forgot here
-            return jwtService.generateToken(authentication.getName());
+            return jwtService.generateToken(authentication);
         }
         return "in valid";
 
